@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>授業Q&A</title>
+  <%- include("header") %>
+</head>
+<body><main>
+<a href="/">質問一覧へ戻る</a>
+<h1>通知</h1>
+<% if (!notifications.length) { %><p>通知はありません。</p><% } %>
+<% notifications.forEach((item) => { %>
+  <article>
+    <p><%= item.read ? "既読" : "未読" %>｜<%= item.answer.author %>さんが
+      <a href="/questions/<%= item.answer.questionId %>"><%= item.answer.question.title %></a>に回答しました。</p>
+    <% if (!item.read) { %>
+      <form action="/notifications/<%= item.id %>/read" method="POST">
+        <button type="submit">既読にする</button>
+      </form>
+    <% } %>
+  </article>
+<% }); %>
+</main></body></html>

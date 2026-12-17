@@ -7,6 +7,7 @@ const app = express();
 app.set("views", path.join(__dirname, "pages"));
 app.set("view engine","ejs");
 app.use(express.urlencoded({ extended: false }));
+app.use("/", require("./routes/auth").router);
 app.use("/", questions);
 
 if (require.main === module) {

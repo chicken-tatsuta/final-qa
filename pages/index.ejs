@@ -8,8 +8,10 @@
 </head>
 <body>
 <main>
+  <%- include("account-links") %>
   <h1>授業Q&A</h1>
   <h2>質問を投稿する</h2>
+  <% if (currentUser) { %>
   <form action="/questions" method="POST">
     <label>タイトル <input name="title" required></label>
     <label>内容 <textarea name="content" required></textarea></label>
@@ -23,6 +25,7 @@
     </label>
     <button type="submit">投稿</button>
   </form>
+  <% } else { %><p>質問を投稿するにはログインしてください。</p><% } %>
   <h2>質問一覧</h2>
   <form action="/" method="GET">
     <label>キーワード <input name="keyword" value="<%= keyword %>"></label>

@@ -8,35 +8,57 @@
 </head>
 <body>
 <main>
+  <%- include("account-links") %>
+  <% const ownsQuestion = currentUser && currentUser.id === question.userId; %>
   <a href="/">質問一覧へ戻る</a>
   <h1><%= question.title %></h1>
   <p><%= question.category %>｜投稿者 <%= question.author %></p>
   <p>解決状態 <%= question.resolved ? "解決済み" : "未解決" %></p>
+  <% if (ownsQuestion) { %>
   <form action="/questions/<%= question.id %>/status" method="POST">
     <button type="submit"><%= question.resolved ? "未解決に戻す" : "解決済みにする" %></button>
   </form>
+  <% } %>
   <article><p><%= question.content %></p></article>
+  <% if (ownsQuestion) { %>
   <a href="/questions/<%= question.id %>/edit">質問を編集</a>
   <form action="/questions/<%= question.id %>/delete" method="POST"
         onsubmit="return confirm('質問とその回答を削除しますか？')">
     <button type="submit">質問を削除</button>
   </form>
+  <% } %>
   <h2>回答</h2>
   <% answers.forEach((answer) => { %>
     <article>
       <h3><%= answer.author %></h3>
       <p><%= answer.content %></p>
+      <% if (question.bestAnswerId === answer.id) { %><p>ベストアンサー</p><% } %>
+      <% if (ownsQuestion && question.bestAnswerId !== answer.id) { %>
+        <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/best" method="POST">
+          <button type="submit">ベストアンサーに選ぶ</button>
+        </form>
+      <% } %>
+      <p>いいね <%= answer._count.likes %></p>
+      <% if (currentUser) { %>
+        <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/like" method="POST">
+          <button type="submit" name="action" value="<%= answer.likes.length ? "remove" : "add" %>"><%= answer.likes.length ? "いいねを取り消す" : "いいね" %></button>
+        </form>
+      <% } %>
+      <% if (currentUser && currentUser.id === answer.userId) { %>
       <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/delete" method="POST"
             onsubmit="return confirm('この回答を削除しますか？')">
         <button type="submit">回答を削除</button>
       </form>
+      <% } %>
     </article>
   <% }); %>
+  <% if (currentUser) { %>
   <form action="/questions/<%= question.id %>/answers" method="POST">
     <label>回答者名 <input name="author" required></label>
     <label>回答内容 <textarea name="content" required></textarea></label>
     <button type="submit">回答を投稿</button>
   </form>
+  <% } else { %><p>回答を投稿するにはログインしてください。</p><% } %>
 </main>
 </body>
 </html>

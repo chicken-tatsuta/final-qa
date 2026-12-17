@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>授業Q&A</title>
+  <%- include("header") %>
+</head>
+<body><main>
+<a href="/">質問一覧へ戻る</a>
+<h1>ログイン</h1>
+<form action="/login" method="POST">
+  <label>ユーザー名 <input name="username" required></label>
+  <label>パスワード <input type="password" name="password" required></label>
+  <button type="submit">ログイン</button>
+</form>
+<h2>ユーザー登録</h2>
+<form action="/register" method="POST">
+  <label>ユーザー名 <input name="username" maxlength="50" required></label>
+  <label>パスワード（8文字以上） <input type="password" name="password" minlength="8" maxlength="128" required></label>
+  <button type="submit">登録</button>
+</form>
+</main></body></html>

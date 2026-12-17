@@ -1,0 +1,9 @@
+<nav>
+  <% if (currentUser) { %>
+    <%= currentUser.username %>｜
+    <a href="/notifications">通知</a>
+    <form action="/logout" method="POST"><button type="submit">ログアウト</button></form>
+  <% } else { %>
+    <a href="/login">ログイン・ユーザー登録</a>
+  <% } %>
+</nav>

@@ -16,13 +16,58 @@ model Question {
   category  String
   createdAt DateTime @default(now())
   resolved  Boolean  @default(false)
-  answers   Answer[]
+  answers   Answer[] @relation("QuestionAnswers")
+  userId Int?
+  user User? @relation(fields: [userId], references: [id])
+  bestAnswerId Int? @unique
+  bestAnswer Answer? @relation("BestAnswer", fields: [bestAnswerId], references: [id], onDelete: SetNull)
 }
 
 model Answer {
   id         Int      @id @default(autoincrement())
   author     String
   content    String
+  userId Int?
+  user User? @relation(fields: [userId], references: [id])
+  bestFor Question? @relation("BestAnswer")
+  likes Like[]
+  notification Notification?
   questionId Int
-  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  question   Question @relation("QuestionAnswers", fields: [questionId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  username      String         @unique
+  passwordHash  String
+  sessions      Session[]
+  questions     Question[]
+  answers       Answer[]
+  likes         Like[]
+  notifications Notification[]
+}
+
+model Session {
+  tokenHash String   @id
+  userId    Int
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Like {
+  userId   Int
+  answerId Int
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answer   Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@id([userId, answerId])
+}
+
+model Notification {
+  id       Int     @id @default(autoincrement())
+  userId   Int
+  answerId Int     @unique
+  read     Boolean @default(false)
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answer   Answer  @relation(fields: [answerId], references: [id], onDelete: Cascade)
 }
