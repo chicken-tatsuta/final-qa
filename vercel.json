@@ -1,0 +1,14 @@
+{
+  "framework": null,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "pages/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.js"
+    }
+  ]
+}

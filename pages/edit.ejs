@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>質問を編集</title>
+  <%- include("header") %>
+</head>
+<body>
+<main>
+  <h1>質問を編集</h1>
+  <form action="/questions/<%= question.id %>/edit" method="POST">
+    <label>タイトル <input name="title" value="<%= question.title %>" required></label>
+    <label>内容 <textarea name="content" required><%= question.content %></textarea></label>
+    <label>カテゴリ
+      <select name="category" required>
+        <% categories.forEach((item) => { %>
+          <option <% if (question.category === item) { %>selected<% } %>><%= item %></option>
+        <% }); %>
+      </select>
+    </label>
+    <button type="submit">更新</button>
+  </form>
+  <a href="/questions/<%= question.id %>">詳細へ戻る</a>
+</main>
+</body>
+</html>

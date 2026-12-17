@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= question.title %></title>
+  <%- include("header") %>
+</head>
+<body>
+<main>
+  <a href="/">質問一覧へ戻る</a>
+  <h1><%= question.title %></h1>
+  <p><%= question.category %>｜投稿者 <%= question.author %></p>
+  <p>解決状態 <%= question.resolved ? "解決済み" : "未解決" %></p>
+  <form action="/questions/<%= question.id %>/status" method="POST">
+    <button type="submit"><%= question.resolved ? "未解決に戻す" : "解決済みにする" %></button>
+  </form>
+  <article><p><%= question.content %></p></article>
+  <a href="/questions/<%= question.id %>/edit">質問を編集</a>
+  <form action="/questions/<%= question.id %>/delete" method="POST"
+        onsubmit="return confirm('質問とその回答を削除しますか？')">
+    <button type="submit">質問を削除</button>
+  </form>
+  <h2>回答</h2>
+  <% answers.forEach((answer) => { %>
+    <article>
+      <h3><%= answer.author %></h3>
+      <p><%= answer.content %></p>
+      <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/delete" method="POST"
+            onsubmit="return confirm('この回答を削除しますか？')">
+        <button type="submit">回答を削除</button>
+      </form>
+    </article>
+  <% }); %>
+  <form action="/questions/<%= question.id %>/answers" method="POST">
+    <label>回答者名 <input name="author" required></label>
+    <label>回答内容 <textarea name="content" required></textarea></label>
+    <button type="submit">回答を投稿</button>
+  </form>
+</main>
+</body>
+</html>

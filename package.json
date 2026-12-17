@@ -1,0 +1,1 @@
+{"name":"final-qa","private":true,"scripts":{"postinstall":"prisma generate","start":"node app.js","db:setup":"prisma migrate deploy && prisma generate"},"dependencies":{"@prisma/adapter-pg":"6.19.3","@prisma/client":"6.19.3","dotenv":"^17.2.3","ejs":"^3.1.10","express":"^5.1.0","pg":"^8.16.3"},"devDependencies":{"prisma":"6.19.3"}}
